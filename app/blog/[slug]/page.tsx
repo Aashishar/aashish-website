@@ -210,15 +210,16 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: [
+      post.primaryKeyword,
+      ...(post.secondaryKeywords || []),
+      "mobile app development",
+      "Flutter developer Nepal",
+    ].filter((keyword): keyword is string => Boolean(keyword)),
 
     alternates: {
       canonical: canonicalUrl,
     },
-
-    keywords: [
-      post.primaryKeyword,
-      ...(post.secondaryKeywords || []),
-    ].filter((keyword): keyword is string => Boolean(keyword)),
 
     authors: [
       {

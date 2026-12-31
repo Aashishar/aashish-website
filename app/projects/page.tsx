@@ -1,6 +1,15 @@
 import { client } from "@/sanity/lib/client";
 import ProjectCard from "../components/ProjectCard";
 import { removeLegacyProjects, type PortfolioProject } from "../data/projects";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata({
+  title: "Mobile App Projects",
+  description:
+    "Explore mobile app projects built by Aashish Aryal and Invis Labs, including Flutter apps, Android products, and games published on Google Play.",
+  path: "/projects",
+  keywords: ["mobile apps made in Nepal", "Flutter projects", "Android app portfolio", "Google Play developer Nepal", "mobile app development portfolio"],
+});
 
 export const revalidate = 60;
 

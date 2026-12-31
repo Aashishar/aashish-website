@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Layers3, MapPin, Smartphone } from "lucide-react";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata({
+  title: "Flutter App Developer & Founder",
+  description:
+    "Meet Aashish Aryal, a Kathmandu based mobile app developer and founder of Invis Labs, building Flutter apps, Android products, and web experiences.",
+  path: "/about",
+  keywords: ["mobile app developer Nepal", "Flutter developer Kathmandu", "Android app developer Nepal", "Invis Labs founder"],
+});
 
 const specialties = [
   {

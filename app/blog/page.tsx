@@ -1,5 +1,20 @@
 import { client } from "@/sanity/lib/client";
 import BlogCard from "../components/BlogCard";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata({
+  title: "Mobile App Development Notes",
+  description:
+    "Notes from Aashish Aryal on Flutter, mobile app development, Firebase, Android, product design, and building apps in Nepal.",
+  path: "/blog",
+  keywords: [
+    "mobile app development blog",
+    "Flutter development",
+    "Android app development",
+    "Firebase tutorials",
+    "app developer Nepal",
+  ],
+});
 
 export const revalidate = 60;
 

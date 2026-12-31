@@ -1,10 +1,13 @@
 import ContactForm from "../components/ContactForm";
-import { Metadata } from "next";
+import { pageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Aashish Aryal",
-  description: "Get in touch with Aashish Aryal — available for freelance projects, collaborations, and general inquiries.",
-};
+export const metadata = pageMetadata({
+  title: "Contact a Mobile App Developer in Nepal",
+  description:
+    "Contact Aashish Aryal for Flutter app development, Android projects, web development, and product collaborations in Nepal and worldwide.",
+  path: "/contact",
+  keywords: ["hire mobile app developer Nepal", "Flutter developer contact", "app development Nepal"],
+});
 
 const contactDetails = [
   {

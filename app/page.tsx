@@ -32,22 +32,71 @@ export const revalidate = 60;
 export default async function Home() {
   const { posts, projects } = await getData();
   const allProjects = projects;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.aryalashish.com.np/#person",
+        name: "Aashish Aryal",
+        url: "https://www.aryalashish.com.np/",
+        jobTitle: "Mobile App Developer and Founder",
+        description:
+          "Mobile app developer in Nepal building Flutter, Firebase, and Android products.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Kathmandu",
+          addressCountry: "NP",
+        },
+        worksFor: {
+          "@type": "Organization",
+          name: "Invis Labs",
+          url: "https://www.invislabs.com/",
+        },
+        knowsAbout: [
+          "Mobile app development",
+          "Flutter",
+          "Firebase",
+          "Android app development",
+          "Full stack web development",
+        ],
+        sameAs: [
+          "https://github.com/Aashishar",
+          "https://www.youtube.com/@aashish_png",
+          "https://x.com/aashish_png",
+          "https://www.linkedin.com/in/aashisharyal/",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.aryalashish.com.np/#website",
+        url: "https://www.aryalashish.com.np/",
+        name: "Aashish Aryal",
+        inLanguage: "en",
+        publisher: { "@id": "https://www.aryalashish.com.np/#person" },
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <section className="relative overflow-hidden border-b border-border">
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div>
               <p className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-8">
                 <span className="h-px w-8 bg-foreground" />
-                Founder · Developer · Creator
+                Mobile app developer · Founder · Creator
               </p>
               <h1 className="mb-8 font-display text-[3.6rem] leading-[0.91] tracking-[-0.06em] text-foreground sm:text-7xl lg:text-[6.4rem]">
                 I make<br /><span className="italic">ideas</span> real.
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed mb-9">
-                I&apos;m Aashish Aryal, a product builder from Nepal. I turn ambitious ideas into useful apps and thoughtful digital experiences.
+                I&apos;m Aashish Aryal, a mobile app developer in Nepal and founder of Invis Labs. I build Flutter and Firebase apps, Android products, and thoughtful digital experiences.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link href="/projects" className="group inline-flex items-center gap-3 bg-foreground text-background px-6 py-4 rounded-full text-sm font-medium hover:bg-neutral-700 transition-colors">

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { pageMetadata } from "../seo";
 
-export const metadata = {
-  title: "Privacy Policy | Aashish Aryal",
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
   description: "Privacy Policy for Aashish Aryal's personal portfolio.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPolicy() {
   return (

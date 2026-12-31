@@ -12,10 +12,51 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Aashish Aryal | Full Stack Developer & Creator",
+  metadataBase: new URL("https://www.aryalashish.com.np"),
+  title: {
+    default: "Mobile App Developer in Nepal",
+    template: "%s | Aashish Aryal",
+  },
   description:
-    "Aashish Aryal is a Full Stack Developer from Nepal building accessible, pixel-perfect web and mobile experiences with Flutter, Node.js, and more.",
-      verification: {
+    "Aashish Aryal is a mobile app developer in Nepal and founder of Invis Labs. I build Flutter and Firebase apps, Android products, and full stack web experiences.",
+  applicationName: "Aashish Aryal",
+  authors: [{ name: "Aashish Aryal", url: "https://www.aryalashish.com.np" }],
+  creator: "Aashish Aryal",
+  publisher: "Aashish Aryal",
+  keywords: [
+    "mobile app developer in Nepal",
+    "mobile app development Nepal",
+    "Flutter developer Nepal",
+    "Flutter app development",
+    "Android app developer Nepal",
+    "Firebase app development",
+    "Aashish Aryal",
+    "Invis Labs",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Aashish Aryal",
+    locale: "en_NP",
+    title: "Mobile App Developer in Nepal | Aashish Aryal",
+    description:
+      "Flutter and Firebase app developer in Nepal. Explore mobile apps and digital products built by Aashish Aryal and Invis Labs.",
+    images: [{
+      url: "/me.jpg",
+      width: 492,
+      height: 507,
+      alt: "Aashish Aryal, mobile app developer in Nepal",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mobile App Developer in Nepal | Aashish Aryal",
+    description:
+      "Flutter and Firebase app developer in Nepal. Explore mobile apps and digital products built by Aashish Aryal and Invis Labs.",
+    images: ["/me.jpg"],
+  },
+  verification: {
     google: "jqx7u_jYUPSr3h7xGCLwMkZv2yEo-FD1A0X9BMEdDTw",
   },
 };
