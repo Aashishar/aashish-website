@@ -1,66 +1,39 @@
-import Image from "next/image";
-import { urlFor } from "@/sanity/lib/client";
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
+import type { PortfolioProject } from "../data/projects";
 
 interface ProjectCardProps {
-  project: any;
+  project: PortfolioProject;
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="group flex flex-col bg-card border border-border rounded-2xl p-6 shadow-md hover:shadow-xl hover:border-accent/30 transition-all duration-300">
-
-      {/* Project Image */}
-      <div className="relative aspect-video w-full rounded-xl overflow-hidden mb-6 bg-muted border border-border">
-        {project.image ? (
-          <Image
-            src={urlFor(project.image).url()}
-            alt={project.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-muted-foreground font-mono text-xs uppercase tracking-widest">
-            No Image
-          </div>
-        )}
+    <article className="group flex min-h-[285px] flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-foreground sm:p-8">
+      <div className="flex items-center justify-between border-b border-border pb-5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{project.category || "Selected project"}</p>
+        <ArrowUpRight size={18} className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
       </div>
 
-      {/* Content */}
-      <div className="flex flex-col flex-grow">
-        <h2 className="text-xl font-semibold tracking-[-0.01em] text-foreground mb-3 group-hover:text-accent transition-colors">
+      <div className="flex flex-1 flex-col py-6">
+        <h2 className="mb-3 font-display text-2xl font-semibold leading-tight tracking-[-0.04em] text-foreground sm:text-3xl">
           {project.title}
         </h2>
-        <p className="text-muted-foreground leading-relaxed mb-8 flex-grow">
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {project.description}
         </p>
-
-        {/* Buttons */}
-        <div className="flex flex-wrap gap-3 mt-auto">
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-secondary text-accent-foreground font-medium shadow-sm hover:shadow-accent hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200"
-            >
-              <ExternalLink size={16} />
-              <span>Live Demo</span>
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 rounded-xl border border-border text-foreground font-medium hover:bg-muted hover:border-accent/30 transition-all duration-200"
-            >
-              <Github size={16} />
-              <span>Source Code</span>
-            </a>
-          )}
-        </div>
       </div>
-    </div>
+
+      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+        {project.link && (
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-xs font-medium text-background transition-colors hover:bg-neutral-700">
+            {project.linkLabel || "Visit project"} <ArrowUpRight size={14} />
+          </a>
+        )}
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-foreground">
+            <Github size={14} /> Source
+          </a>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,5 +1,4 @@
 import type {Metadata} from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {ArrowLeft, Calendar} from "lucide-react";
@@ -64,37 +63,37 @@ const POST_QUERY = `
 const portableTextComponents: PortableTextComponents = {
   block: {
     normal: ({children}) => (
-      <p className="mb-6 font-sans text-[17px] leading-[1.85] text-slate-600 md:text-lg">
+      <p className="mb-6 font-sans text-[17px] leading-[1.85] text-muted-foreground md:text-lg">
         {children}
       </p>
     ),
 
     h1: ({children}) => (
-      <h2 className="mb-6 mt-14 font-sans text-3xl font-bold leading-tight tracking-tight text-slate-950 md:text-4xl">
+      <h2 className="mb-6 mt-14 font-display text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl">
         {children}
       </h2>
     ),
 
     h2: ({children}) => (
-      <h2 className="mb-5 mt-14 font-sans text-2xl font-bold leading-tight tracking-tight text-slate-950 md:text-3xl">
+      <h2 className="mb-5 mt-14 font-display text-2xl font-semibold leading-tight tracking-tight text-foreground md:text-3xl">
         {children}
       </h2>
     ),
 
     h3: ({children}) => (
-      <h3 className="mb-4 mt-10 font-sans text-xl font-semibold leading-snug tracking-tight text-slate-900 md:text-2xl">
+      <h3 className="mb-4 mt-10 font-display text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl">
         {children}
       </h3>
     ),
 
     h4: ({children}) => (
-      <h4 className="mb-3 mt-8 font-sans text-lg font-semibold text-slate-900 md:text-xl">
+      <h4 className="mb-3 mt-8 font-display text-lg font-semibold text-foreground md:text-xl">
         {children}
       </h4>
     ),
 
     blockquote: ({children}) => (
-      <blockquote className="my-8 rounded-r-xl border-l-4 border-accent bg-accent/5 px-6 py-4 font-sans text-lg italic leading-relaxed text-slate-700">
+      <blockquote className="my-8 rounded-r-xl border-l-2 border-foreground bg-muted px-6 py-4 font-sans text-lg italic leading-relaxed text-foreground">
         {children}
       </blockquote>
     ),
@@ -102,13 +101,13 @@ const portableTextComponents: PortableTextComponents = {
 
   list: {
     bullet: ({children}) => (
-      <ul className="mb-7 ml-6 list-disc space-y-3 font-sans text-[17px] leading-relaxed text-slate-600 md:text-lg">
+      <ul className="mb-7 ml-6 list-disc space-y-3 font-sans text-[17px] leading-relaxed text-muted-foreground md:text-lg">
         {children}
       </ul>
     ),
 
     number: ({children}) => (
-      <ol className="mb-7 ml-6 list-decimal space-y-3 font-sans text-[17px] leading-relaxed text-slate-600 md:text-lg">
+      <ol className="mb-7 ml-6 list-decimal space-y-3 font-sans text-[17px] leading-relaxed text-muted-foreground md:text-lg">
         {children}
       </ol>
     ),
@@ -128,11 +127,11 @@ const portableTextComponents: PortableTextComponents = {
 
   marks: {
     strong: ({children}) => (
-      <strong className="font-semibold text-slate-900">{children}</strong>
+      <strong className="font-semibold text-foreground">{children}</strong>
     ),
 
     em: ({children}) => (
-      <em className="italic text-slate-700">{children}</em>
+      <em className="italic text-foreground">{children}</em>
     ),
 
     link: ({children, value}) => {
@@ -275,9 +274,6 @@ export default async function BlogPost({params}: PageProps) {
 
   return (
     <div className="relative min-h-screen overflow-hidden pb-32 pt-28">
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-accent/[0.06] blur-[150px]" />
-
       <article className="relative z-10 mx-auto max-w-3xl px-6">
         <Link
           href="/blog"
@@ -300,14 +296,8 @@ export default async function BlogPost({params}: PageProps) {
 
           <div className="flex flex-wrap items-center gap-6 font-medium text-muted-foreground">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 overflow-hidden rounded-full border border-border bg-muted">
-                <Image
-                  src="/me.jpg"
-                  alt={post.author?.name || "Aashish Aryal"}
-                  width={40}
-                  height={40}
-                  className="object-cover"
-                />
+              <div aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground font-mono text-xs font-medium text-background">
+                AA
               </div>
 
               <span className="text-foreground">
@@ -323,23 +313,6 @@ export default async function BlogPost({params}: PageProps) {
             </div>
           </div>
         </header>
-
-        {post.mainImage && (
-          <div className="relative mb-16 aspect-video w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-xl">
-            <Image
-              src={urlFor(post.mainImage)
-                .width(1200)
-                .height(675)
-                .fit("crop")
-                .url()}
-              alt={post.mainImage.alt || post.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
-              priority
-            />
-          </div>
-        )}
 
       {/* Blog Content */}
 {/* Blog Content */}

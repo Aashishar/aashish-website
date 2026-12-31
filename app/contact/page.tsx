@@ -75,24 +75,16 @@ export default function ContactPage() {
     <div className="min-h-screen">
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-28 pb-24">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-[20%] -left-[10%] w-[700px] h-[700px] bg-accent/[0.06] rounded-full blur-[150px]" />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-accent/30 bg-accent/5 px-5 py-2 mb-6">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
-            <span className="font-mono text-xs uppercase tracking-[0.15em] text-accent">
-              Get In Touch
-            </span>
+      <section className="relative overflow-hidden border-b border-border py-20 md:py-24">
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-7 px-6 md:grid-cols-[1.2fr_0.8fr] md:items-end md:gap-12">
+          <div>
+            <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"><span className="h-px w-8 bg-foreground" />Get in touch</p>
+            <h1 className="font-display text-5xl font-semibold leading-[0.95] tracking-[-0.055em] text-foreground sm:text-6xl md:text-7xl">
+              Let&apos;s make<br /><span className="italic">it happen.</span>
+            </h1>
           </div>
-          <h1 className="font-display text-4xl md:text-6xl lg:text-[5.25rem] leading-[1.05] tracking-[-0.02em] text-foreground mb-6">
-            Let&apos;s build something{" "}
-            <span className="gradient-text">great together.</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open.
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end md:text-lg">
+            Have a project in mind, want to collaborate, or just want to say hello? I&apos;m open to good conversations and interesting work.
           </p>
         </div>
       </section>
@@ -157,18 +149,18 @@ export default function ContactPage() {
               {/* Availability badge */}
               <div className="flex items-center gap-2.5 bg-accent/5 border border-accent/20 rounded-xl px-4 py-3">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-foreground/20"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-foreground"></span>
                 </span>
                 <p className="text-sm text-foreground font-medium">
-                  Currently <span className="text-green-600">available</span> for new projects
+                  Currently available for new projects
                 </p>
               </div>
             </div>
 
             {/* RIGHT: Contact Form */}
             <div className="lg:col-span-3">
-              <div className="bg-card border border-border rounded-2xl p-8 shadow-xl">
+              <div className="bg-card border border-border rounded-xl p-6 md:p-8">
                 <h2 className="font-display text-xl text-foreground mb-6">Send a message</h2>
                 <ContactForm />
               </div>

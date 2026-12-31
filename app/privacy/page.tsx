@@ -8,35 +8,30 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="bg-slate-950 min-h-screen relative overflow-hidden pt-40 pb-32">
-      
-      {/* Background Glows (Matching the rest of the site) */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[20%] left-[-10%] w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-3xl mx-auto px-6">
+    <div className="min-h-screen bg-background text-foreground pt-24 pb-32">
+      <div className="max-w-3xl mx-auto px-6">
         
         {/* Back Button */}
         <Link 
           href="/" 
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors mb-12 font-medium"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-12 font-medium"
         >
           <ArrowLeft size={20} />
           Back to home
         </Link>
 
         {/* Page Header */}
-        <div className="mb-12 border-b border-slate-800 pb-12">
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4 tracking-tight">
-            Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Policy</span>
+        <div className="mb-12 border-b border-border pb-12">
+          <h1 className="font-display text-4xl md:text-6xl font-semibold text-foreground leading-[1.05] mb-5 tracking-tight">
+            Privacy Policy
           </h1>
-          <p className="text-slate-400 font-mono text-sm">
+          <p className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
             Last updated: February 25, 2026
           </p>
         </div>
 
         {/* Content (Using Tailwind Typography for perfect reading UI) */}
-        <div className="prose prose-lg prose-invert prose-slate max-w-none text-slate-300 prose-headings:text-white prose-headings:font-black prose-headings:tracking-tight prose-a:text-blue-400 hover:prose-a:text-blue-300">
+        <div className="prose prose-lg max-w-none text-muted-foreground prose-headings:text-foreground prose-headings:font-semibold prose-headings:tracking-tight prose-strong:text-foreground prose-a:text-foreground hover:prose-a:text-muted-foreground prose-a:decoration-border prose-a:underline-offset-4">
           
           <p>
             Hello! I am Aashish Aryal, and this is my personal portfolio website. I value your privacy and believe in being completely transparent about how data is handled on this site. 

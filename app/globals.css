@@ -2,39 +2,48 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Colors */
-  --color-background: #FAFAFA;
-  --color-foreground: #0F172A;
-  --color-muted: #F1F5F9;
-  --color-muted-foreground: #64748B;
-  --color-accent: #0052FF;
-  --color-accent-secondary: #4D7CFF;
+  /* Monochrome palette */
+  --color-background: #FFFFFF;
+  --color-foreground: #111111;
+  --color-muted: #F3F3F3;
+  --color-muted-foreground: #707070;
+  --color-accent: #111111;
+  --color-accent-secondary: #111111;
   --color-accent-foreground: #FFFFFF;
-  --color-border: #E2E8F0;
+  --color-border: #E5E5E5;
   --color-card: #FFFFFF;
-  --color-ring: #0052FF;
+  --color-ring: #111111;
 
   /* Fonts (wired to next/font variables set in layout.tsx) */
-  --font-display: var(--font-calistoga), Georgia, serif;
+  --font-display: var(--font-inter), Inter, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Shadows */
-  --shadow-accent: 0 4px 14px rgba(0, 82, 255, 0.25);
-  --shadow-accent-lg: 0 8px 24px rgba(0, 82, 255, 0.35);
+  --shadow-accent: 0 4px 14px rgba(0, 0, 0, 0.12);
+  --shadow-accent-lg: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+  font-feature-settings: "ss03" on;
+  text-rendering: optimizeLegibility;
 }
 
-/* Gradient text helper */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+::selection {
+  color: var(--color-background);
+  background: var(--color-foreground);
+}
+
+/* Monochrome text helper retained for shared sections. */
 .gradient-text {
-  background: linear-gradient(to right, #0052FF, #4D7CFF);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: currentColor;
 }
 
 /* Dot pattern texture for inverted sections */

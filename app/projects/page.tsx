@@ -1,5 +1,6 @@
 import { client } from "@/sanity/lib/client";
 import ProjectCard from "../components/ProjectCard";
+import { removeLegacyProjects, type PortfolioProject } from "../data/projects";
 
 export const revalidate = 60;
 
@@ -9,46 +10,44 @@ async function getProjects() {
       _id,
       title,
       description,
-      image,
+      category,
       link,
+      linkLabel,
       github
     }
   `);
 }
 
 export default async function ProjectsPage() {
-  const projects = await getProjects();
+  const projects: PortfolioProject[] = await getProjects();
+  const allProjects = removeLegacyProjects(projects);
 
   return (
-    <div className="min-h-screen relative overflow-hidden pt-28 pb-32">
-
-      {/* Ambient glow */}
-      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-accent/[0.06] rounded-full blur-[150px] pointer-events-none" />
+    <div className="min-h-screen relative overflow-hidden pt-20 pb-28">
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">
 
         {/* Page Header */}
-        <div className="mb-16 border-b border-border pb-12">
-          <div className="inline-flex items-center gap-3 rounded-full border border-accent/30 bg-accent/5 px-5 py-2 mb-6">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
-            <span className="font-mono text-xs uppercase tracking-[0.15em] text-accent">
-              Portfolio
-            </span>
+        <div className="mb-14 grid gap-7 border-b border-border pb-10 md:grid-cols-[1.2fr_0.8fr] md:items-end md:gap-12">
+          <div>
+            <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"><span className="h-px w-8 bg-foreground" />Selected work</p>
+            <h1 className="font-display text-5xl font-semibold leading-[0.95] tracking-[-0.055em] text-foreground sm:text-6xl md:text-7xl">
+              Built to<br /><span className="italic">be useful.</span>
+            </h1>
           </div>
-          <h1 className="font-display text-4xl md:text-6xl lg:text-[5.25rem] leading-[1.05] tracking-[-0.02em] text-foreground mb-6">
-            My <span className="gradient-text">Work</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            A collection of my favorite projects, ranging from Flutter mobile applications to full-stack Next.js platforms.
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end md:text-lg">
+            Digital products made with care, from early sketches and experiments to apps used by people around the world.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project: any) => (
-            <ProjectCard key={project._id} project={project} />
-          ))}
-        </div>
+        {allProjects.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2">
+            {allProjects.map((project) => <ProjectCard key={project._id} project={project} />)}
+          </div>
+        ) : (
+          <p className="border-y border-border py-12 text-muted-foreground">I&apos;m putting the finishing touches on this page. Check back soon.</p>
+        )}
 
       </div>
     </div>

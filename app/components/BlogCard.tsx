@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { urlFor } from "@/sanity/lib/client";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 interface BlogCardProps {
   post: any;
@@ -8,50 +7,31 @@ interface BlogCardProps {
 
 export default function BlogCard({ post }: BlogCardProps) {
   const date = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
+    ? new Date(post.publishedAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
       })
-    : "Recently Published";
+    : "Recently published";
 
   return (
-    <Link href={`/blog/${post.slug.current}`} className="group relative">
-      <article className="h-full flex flex-col bg-card border border-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-accent/30 transition-all duration-300">
-
-        {/* Image Section */}
-        <div className="relative h-48 w-full overflow-hidden bg-muted">
-          {post.mainImage ? (
-            <Image
-              src={urlFor(post.mainImage).url()}
-              alt={post.title}
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-muted-foreground font-mono text-xs uppercase tracking-widest">
-              No Image
-            </div>
-          )}
+    <Link href={`/blog/${post.slug.current}`} className="group block h-full">
+      <article className="flex h-full min-h-[285px] flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-foreground sm:p-7">
+        <div className="flex items-center justify-between border-b border-border pb-5">
+          <time dateTime={post.publishedAt} className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{date}</time>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-all group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+            <ArrowUpRight size={15} />
+          </span>
         </div>
-
-        {/* Content Section */}
-        <div className="p-8 flex flex-col flex-grow">
-          <p className="text-accent font-mono text-xs uppercase tracking-[0.15em] mb-3">
-            {date}
-          </p>
-          <h3 className="text-xl font-semibold tracking-[-0.01em] text-foreground mb-3 leading-tight group-hover:text-accent transition-colors">
+        <div className="flex flex-1 flex-col py-6">
+          <h2 className="mb-3 font-display text-xl font-semibold leading-tight tracking-[-0.035em] text-foreground sm:text-2xl">
             {post.title}
-          </h3>
-          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 mb-6">
+          </h2>
+          <p className="line-clamp-4 text-sm leading-relaxed text-muted-foreground">
             {post.excerpt}
           </p>
-
-          <div className="mt-auto flex items-center text-foreground font-medium text-sm group-hover:text-accent transition-colors">
-            Read Article
-            <span className="ml-2 group-hover:translate-x-2 transition-transform">&rarr;</span>
-          </div>
         </div>
+        <div className="border-t border-border pt-4 text-xs font-medium text-foreground">Read article <span aria-hidden="true">↗</span></div>
       </article>
     </Link>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Calistoga, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 import Link from "next/link";
@@ -7,19 +7,8 @@ import Footer from "./components/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-inter",
-});
-
-const calistoga = Calistoga({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-calistoga",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
@@ -39,26 +28,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${calistoga.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body
         suppressHydrationWarning={true}
         className="font-sans bg-background text-foreground min-h-screen flex flex-col antialiased"
       >
         {/* HEADER */}
-        <nav className="sticky top-0 left-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border">
-          <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <Link href="/" className="relative group">
-              <span className="text-lg font-semibold text-foreground tracking-tight">
+        <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 md:h-[4.5rem]">
+            <Link href="/" aria-label="Aashish Aryal home" className="group flex shrink-0 items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-xs font-bold text-background transition-transform group-hover:rotate-[-8deg]">A</span>
+              <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:inline">
                 Aashish Aryal
               </span>
-              <div className="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-accent to-accent-secondary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
             </Link>
 
-            <div className="hidden md:flex gap-8 font-medium text-muted-foreground">
-              <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
-              <Link href="/projects" className="hover:text-foreground transition-colors">Projects</Link>
-              <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              <Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link>
+            <div className="flex items-center gap-2 text-[11px] font-medium text-muted-foreground sm:gap-4 sm:text-xs md:gap-7 md:text-sm">
+              <Link href="/projects" className="transition-colors hover:text-foreground">Work</Link>
+              <Link href="/about" className="transition-colors hover:text-foreground">About</Link>
+              <Link href="/blog" className="transition-colors hover:text-foreground">Writing</Link>
+              <Link href="/contact" className="rounded-full bg-foreground px-3.5 py-2 text-background transition-colors hover:bg-neutral-700 sm:px-4">Contact</Link>
             </div>
           </div>
         </nav>

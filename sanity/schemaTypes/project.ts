@@ -17,6 +17,31 @@ export default defineType({
       rows: 3,
     }),
     defineField({
+      name: 'category',
+      title: 'Category Label',
+      type: 'string',
+      description: 'A short label shown above the project title.',
+    }),
+    defineField({
+      name: 'linkLabel',
+      title: 'Link Button Label',
+      type: 'string',
+      description: 'For example: Visit website or View on Google Play.',
+    }),
+    defineField({
+      name: 'featured',
+      title: 'Show on Homepage',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'featuredOrder',
+      title: 'Homepage Order',
+      type: 'number',
+      description: 'Lower numbers appear first among homepage projects.',
+      hidden: ({ document }) => document?.featured !== true,
+    }),
+    defineField({
       name: 'image',
       title: 'Project Screenshot',
       type: 'image',

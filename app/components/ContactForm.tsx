@@ -163,12 +163,12 @@ export default function ContactForm() {
           onChange={handleChange}
           className={`w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder-muted-foreground/50 resize-none transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 ${
             errors.message
-              ? "border-red-500/60 focus:ring-red-500/40"
+              ? "border-foreground focus:ring-foreground/20"
               : "border-border focus:border-accent/50 focus:ring-accent/20"
           }`}
         />
         {errors.message && (
-          <p className="text-xs text-red-500 flex items-center gap-1">
+          <p className="text-xs text-foreground flex items-center gap-1">
             <svg className="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
             </svg>
@@ -179,11 +179,11 @@ export default function ContactForm() {
 
       {/* Server error */}
       {status === "error" && (
-        <div className="flex items-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 px-4 py-3">
-          <svg className="w-4 h-4 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="flex items-center gap-3 rounded-xl bg-muted border border-border px-4 py-3">
+          <svg className="w-4 h-4 text-foreground shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <p className="text-sm text-red-500">{serverMessage}</p>
+          <p className="text-sm text-foreground">{serverMessage}</p>
         </div>
       )}
 
@@ -191,7 +191,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-accent to-accent-secondary text-accent-foreground font-medium text-sm py-3.5 px-6 shadow-sm hover:shadow-accent-lg hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 transition-all duration-200"
+        className="w-full flex items-center justify-center gap-2.5 rounded-full bg-foreground text-background font-medium text-sm py-3.5 px-6 hover:bg-neutral-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
       >
         {status === "loading" ? (
           <>
@@ -246,12 +246,12 @@ function Field({ label, name, type, placeholder, value, onChange, error, require
         onChange={onChange}
         className={`w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder-muted-foreground/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 ${
           error
-            ? "border-red-500/60 focus:ring-red-500/40"
+            ? "border-foreground focus:ring-foreground/20"
             : "border-border focus:border-accent/50 focus:ring-accent/20"
         }`}
       />
       {error && (
-        <p className="text-xs text-red-500 flex items-center gap-1">
+        <p className="text-xs text-foreground flex items-center gap-1">
           <svg className="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
           </svg>
